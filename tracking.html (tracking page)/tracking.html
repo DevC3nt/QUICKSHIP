@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Package - QuickShip</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-shipping-fast"></i> QuickShip</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="tracking.html" class="active">Track Package</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h2>Track Your Package</h2>
+            <p>Enter your tracking number to get real-time updates on your shipment.</p>
+        </div>
+    </section>
+
+    <section class="tracking-section">
+        <div class="container">
+            <div class="tracking-container">
+                <form id="tracking-form" class="tracking-form">
+                    <div class="form-group">
+                        <label for="tracking-number">Tracking Number:</label>
+                        <div class="input-group">
+                            <input type="text" id="tracking-number" name="tracking" placeholder="Enter your tracking number" required>
+                            <button type="submit" class="btn btn-primary">Track</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="tracking-result" class="tracking-result hidden">
+                    <div class="tracking-header">
+                        <h3>Shipment Information</h3>
+                        <div class="tracking-meta">
+                            <p><strong>Tracking Number:</strong> <span id="result-tracking-number"></span></p>
+                            <p><strong>Service Type:</strong> <span id="service-type">Express Shipping</span></p>
+                        </div>
+                    </div>
+
+                    <div class="shipment-details">
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <h4>Origin</h4>
+                                <p id="origin-location">New York, USA</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4>Destination</h4>
+                                <p id="destination-location">London, UK</p>
+                            </div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <h4>Shipped Date</h4>
+                                <p id="shipped-date">June 15, 2023</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4>Estimated Delivery</h4>
+                                <p id="estimated-delivery">June 18, 2023</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tracking-status">
+                        <h3>Current Status: <span id="current-status">In Transit</span></h3>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress" id="progress-bar"></div>
+                            </div>
+                            <div class="progress-steps">
+                                <div class="step completed" id="step-shipped">
+                                    <div class="step-icon"><i class="fas fa-box"></i></div>
+                                    <div class="step-label">Shipped</div>
+                                </div>
+                                <div class="step completed" id="step-in-transit">
+                                    <div class="step-icon"><i class="fas fa-shipping-fast"></i></div>
+                                    <div class="step-label">In Transit</div>
+                                </div>
+                                <div class="step" id="step-out-for-delivery">
+                                    <div class="step-icon"><i class="fas fa-truck"></i></div>
+                                    <div class="step-label">Out for Delivery</div>
+                                </div>
+                                <div class="step" id="step-delivered">
+                                    <div class="step-icon"><i class="fas fa-check-circle"></i></div>
+                                    <div class="step-label">Delivered</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tracking-history">
+                        <h3>Tracking History</h3>
+                        <div class="history-timeline" id="tracking-timeline">
+                            <!-- Timeline items will be dynamically added here via JavaScript -->
+                            <div class="timeline-item">
+                                <div class="timeline-date">June 17, 2023 - 10:30 AM</div>
+                                <div class="timeline-content">
+                                    <h4>In Transit</h4>
+                                    <p>Package arrived at sorting facility in Frankfurt, Germany</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">June 16, 2023 - 2:45 PM</div>
+                                <div class="timeline-content">
+                                    <h4>In Transit</h4>
+                                    <p>Package departed from New York International Airport</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">June 15, 2023 - 9:15 AM</div>
+                                <div class="timeline-content">
+                                    <h4>Shipped</h4>
+                                    <p>Package picked up from sender</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="package-details">
+                        <h3>Package Details</h3>
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <h4>Weight</h4>
+                                <p id="package-weight">2.5 kg</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4>Dimensions</h4>
+                                <p id="package-dimensions">30 × 25 × 15 cm</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4>Items</h4>
+                                <p id="package-items">1</p>
+                            </div>
+                            <div class="detail-item">
+                                <h4>Reference</h4>
+                                <p id="package-reference">ORD-12345</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tracking-actions">
+                        <a href="#" class="btn btn-secondary" id="update-delivery">Update Delivery Preferences</a>
+                        <a href="#" class="btn btn-outline" id="report-issue">Report an Issue</a>
+                    </div>
+                </div>
+
+                <div id="tracking-error" class="tracking-error hidden">
+                    <div class="error-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <h3>Tracking Number Not Found</h3>
+                    <p>We couldn't find any shipment with the provided tracking number. Please check the number and try again.</p>
+                    <p>If you continue to experience issues, please <a href="index.html#contact">contact our support team</a>.</p>
+                </div>
+            </div>
+
+            <div class="tracking-help">
+                <h3>Need Help?</h3>
+                <div class="help-options">
+                    <div class="help-option">
+                        <i class="fas fa-question-circle"></i>
+                        <h4>Can't Find Your Tracking Number?</h4>
+                        <p>Your tracking number can be found in your shipping confirmation email or receipt.</p>
+                    </div>
+                    <div class="help-option">
+                        <i class="fas fa-clock"></i>
+                        <h4>Tracking Not Updated?</h4>
+                        <p>Tracking information may take 24-48 hours to appear in our system after shipment.</p>
+                    </div>
+                    <div class="help-option">
+                        <i class="fas fa-phone-alt"></i>
+                        <h4>Contact Customer Support</h4>
+                        <p>Call us at +1 (555) 123-4567 or <a href="index.html#contact">send us a message</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How do I track my package?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Enter your tracking number in the tracking form above. Your tracking number can be found in your shipping confirmation email or receipt.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How long does shipping take?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Shipping times vary depending on the service selected and destination:</p>
+                        <ul>
+                            <li>Express: 1-2 business days</li>
+                            <li>Standard: 3-5 business days</li>
+                            <li>Economy: 5-8 business days</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What if my package is delayed?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Delays can occur due to weather, customs, or other unforeseen circumstances. If your package is delayed, you can check the latest status using the tracking tool. If the delay persists, please contact our customer support.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I change my delivery address?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, you can request a delivery address change for packages that haven't been delivered yet. Click on "Update Delivery Preferences" in the tracking details page or contact our customer support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2><i class="fas fa-shipping-fast"></i> QuickShip</h2>
+                    <p>Fast & Reliable Shipping Services</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="tracking.html">Track Package</a></li>
+                            <li><a href="index.html#services">Services</a></li>
+                            <li><a href="index.html#about">About Us</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Services</h3>
+                        <ul>
+                            <li><a href="#">Air Freight</a></li>
+                            <li><a href="#">Ocean Freight</a></li>
+                            <li><a href="#">Ground Shipping</a></li>
+                            <li><a href="#">Package Delivery</a></li>
+                            <li><a href="#">International Shipping</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="#">Shipping Calculator</a></li>
+                            <li><a href="#">Packaging Guidelines</a></li>
+                            <li><a href="#">Shipping Restrictions</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 QuickShip. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

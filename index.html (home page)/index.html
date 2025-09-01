@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickShip - Fast & Reliable Shipping Services</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-shipping-fast"></i> QuickShip</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="tracking.html">Track Package</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Fast, Reliable Shipping Solutions</h2>
+                <p>Get your packages delivered on time, every time with our premium shipping services.</p>
+                <div class="hero-buttons">
+                    <a href="#quote" class="btn btn-primary">Get a Quote</a>
+                    <a href="tracking.html" class="btn btn-secondary">Track Your Package</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tracking-search" class="tracking-search">
+        <div class="container">
+            <h3>Track Your Package</h3>
+            <form id="tracking-form" action="tracking.html" method="get">
+                <input type="text" id="tracking-number" name="tracking" placeholder="Enter your tracking number" required>
+                <button type="submit" class="btn btn-primary">Track Now</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Shipping Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-plane"></i>
+                    <h3>Air Freight</h3>
+                    <p>Fast delivery for time-sensitive packages with our premium air freight service.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-ship"></i>
+                    <h3>Ocean Freight</h3>
+                    <p>Cost-effective shipping solution for large cargo across international waters.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Ground Shipping</h3>
+                    <p>Reliable door-to-door delivery service for domestic and regional shipments.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-box"></i>
+                    <h3>Package Delivery</h3>
+                    <p>Secure handling of small to medium-sized packages with tracking capabilities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose QuickShip?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-clock"></i>
+                    <h3>On-Time Delivery</h3>
+                    <p>We pride ourselves on punctuality and meeting delivery deadlines.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-globe"></i>
+                    <h3>Global Coverage</h3>
+                    <p>Ship to over 200 countries and territories worldwide.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Secure Shipping</h3>
+                    <p>Your packages are insured and handled with utmost care.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Real-Time Tracking</h3>
+                    <p>Monitor your shipment's journey from pickup to delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quote" class="quote">
+        <div class="container">
+            <h2 class="section-title">Get a Shipping Quote</h2>
+            <form id="quote-form" class="quote-form">
+                <div class="form-group">
+                    <label for="from">From:</label>
+                    <input type="text" id="from" name="from" placeholder="Origin City, Country" required>
+                </div>
+                <div class="form-group">
+                    <label for="to">To:</label>
+                    <input type="text" id="to" name="to" placeholder="Destination City, Country" required>
+                </div>
+                <div class="form-group">
+                    <label for="weight">Weight (kg):</label>
+                    <input type="number" id="weight" name="weight" min="0.1" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="dimensions">Dimensions (cm):</label>
+                    <div class="dimensions-inputs">
+                        <input type="number" id="length" name="length" placeholder="Length" min="1" required>
+                        <input type="number" id="width" name="width" placeholder="Width" min="1" required>
+                        <input type="number" id="height" name="height" placeholder="Height" min="1" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="service-type">Service Type:</label>
+                    <select id="service-type" name="service-type" required>
+                        <option value="">Select a service</option>
+                        <option value="express">Express (1-2 days)</option>
+                        <option value="standard">Standard (3-5 days)</option>
+                        <option value="economy">Economy (5-8 days)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Calculate Quote</button>
+            </form>
+            <div id="quote-result" class="quote-result hidden">
+                <h3>Estimated Shipping Cost</h3>
+                <p>Your estimated shipping cost is: <span id="estimated-cost">$0.00</span></p>
+                <p>Estimated delivery time: <span id="estimated-time">0-0 days</span></p>
+                <a href="#" class="btn btn-secondary">Book This Shipment</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About QuickShip</h2>
+                    <p>QuickShip is a leading global shipping and logistics company with over 15 years of experience in the industry. We specialize in providing fast, reliable, and secure shipping solutions for businesses and individuals worldwide.</p>
+                    <p>Our extensive network of partners and carriers allows us to offer competitive rates and flexible shipping options to meet your specific needs. Whether you're shipping documents, packages, or freight, we have the expertise to ensure your shipment reaches its destination safely and on time.</p>
+                    <a href="#" class="btn btn-secondary">Learn More About Us</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://via.placeholder.com/500x300" alt="QuickShip Logistics Center">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name:</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject:</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message:</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>123 Shipping Lane, Logistics City, LC 12345</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@quickship.com</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2><i class="fas fa-shipping-fast"></i> QuickShip</h2>
+                    <p>Fast & Reliable Shipping Services</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="tracking.html">Track Package</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Services</h3>
+                        <ul>
+                            <li><a href="#">Air Freight</a></li>
+                            <li><a href="#">Ocean Freight</a></li>
+                            <li><a href="#">Ground Shipping</a></li>
+                            <li><a href="#">Package Delivery</a></li>
+                            <li><a href="#">International Shipping</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="#">Shipping Calculator</a></li>
+                            <li><a href="#">Packaging Guidelines</a></li>
+                            <li><a href="#">Shipping Restrictions</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 QuickShip. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
